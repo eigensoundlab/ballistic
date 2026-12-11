@@ -1,0 +1,20 @@
+cff-version: 1.2.0
+message: "If you use this software, please cite it using these metadata."
+title: "Ballistic Foley Lab"
+abstract: "Browser-based research bench for physical sound generators: projectiles, ricochets, blasts, engines, rotors, electric discharges, energy weapons, forcefields, destruction and game sounds, each computed from the physics of the event, with film-style action filters."
+type: software
+authors:
+  - family-names: Sandner
+    given-names: Daniel
+    orcid: "https://orcid.org/0000-0002-1041-814X"
+repository-code: "https://github.com/eigensoundlab/ballistic"
+url: "https://eigensoundlab.github.io/ballistic/"
+license: Apache-2.0
+version: 0.1.0
+keywords:
+  - sound design
+  - game audio
+  - foley
+  - physical modelling
+  - procedural audio
+  - sound synthesis

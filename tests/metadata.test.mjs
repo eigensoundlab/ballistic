@@ -1,0 +1,28 @@
+// SPDX-License-Identifier: Apache-2.0
+// Release metadata must agree: package.json, CITATION.cff and .zenodo.json (read by Zenodo for archived releases).
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import { readFileSync } from 'node:fs';
+
+const read = p => readFileSync(new URL(`../${p}`, import.meta.url), 'utf8');
+const pkg = JSON.parse(read('package.json'));
+const cff = read('CITATION.cff');
+const zenodo = JSON.parse(read('.zenodo.json'));
+const ORCID = '0000-0002-1041-814X';
+
+test('CITATION.cff has the package version', () => {
+  assert.equal(cff.match(/^version:\s*(\S+)/m)[1], pkg.version);
+});
+
+test('the author and ORCID agree everywhere', () => {
+  assert.match(cff, new RegExp(`orcid: "https://orcid.org/${ORCID}"`));
+  assert.deepEqual(zenodo.creators, [{ name: 'Sandner, Daniel', orcid: ORCID }]);
+  assert.ok(pkg.author.includes(ORCID));
+});
+
+test('Zenodo metadata is complete and leaves the version to the release tag', () => {
+  for (const k of ['title', 'upload_type', 'description', 'license', 'keywords']) assert.ok(zenodo[k], k);
+  assert.equal(zenodo.license, pkg.license);
+  assert.equal(zenodo.title, cff.match(/^title:\s*"([^"]+)"/m)[1]);
+  assert.equal(zenodo.version, undefined);
+});
