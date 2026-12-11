@@ -204,7 +204,8 @@ tests/              node:test checks: clean renders, seamless loops, repeatable 
 ```
 
 Pushing to `main` runs the tests and deploys the site with GitHub Actions (`.github/workflows/pages.yml`), when the
-repository's Pages source is set to "GitHub Actions".
+repository's Pages source is set to "GitHub Actions". Publishing a GitHub release (tag `vX.Y.Z`, the version in
+`package.json`) attaches `ballistic.html`, built and tested from the tag (`.github/workflows/release.yml`).
 
 ## Citation
 
