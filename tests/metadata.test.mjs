@@ -26,3 +26,11 @@ test('Zenodo metadata is complete and leaves the version to the release tag', ()
   assert.equal(zenodo.title, cff.match(/^title:\s*"([^"]+)"/m)[1]);
   assert.equal(zenodo.version, undefined);
 });
+
+test('the DOI for all versions agrees in CITATION.cff and the README', () => {
+  const doi = cff.match(/^doi:\s*(\S+)/m)[1];
+  assert.match(doi, /^10\.5281\/zenodo\.\d+$/);
+  assert.match(cff, new RegExp(`value: ${doi.replace(/\./g, '\\.')}`));
+  assert.ok(read('README.md').includes(`https://doi.org/${doi})`), 'README links the DOI');
+  assert.ok(!('doi' in zenodo), 'Zenodo assigns the DOI itself');
+});
