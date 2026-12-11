@@ -1,5 +1,7 @@
 # Ballistic Foley Lab
 
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25106204.svg)](https://doi.org/10.5281/zenodo.25106204)
+
 A research bench for physical sound generators. Each sound is computed from the physics of the event: speed, size,
 mass, energy, materials and the geometry between source and listener. A chain of action filters then pushes the
 result toward a film or game mix. Parts that prove themselves here may move into
@@ -209,8 +211,10 @@ repository's Pages source is set to "GitHub Actions". Publishing a GitHub releas
 
 ## Citation
 
-If you use Ballistic Foley Lab in research or teaching, please cite it using [CITATION.cff](CITATION.cff). Author:
-Daniel Sandner ([ORCID 0000-0002-1041-814X](https://orcid.org/0000-0002-1041-814X)). Releases are archived on Zenodo.
+If you use Ballistic Foley Lab in research or teaching, please cite it with the DOI
+[10.5281/zenodo.25106204](https://doi.org/10.5281/zenodo.25106204), which stands for all versions (each release also
+has a DOI of its own on Zenodo), or using [CITATION.cff](CITATION.cff). Author: Daniel Sandner ([ORCID
+0000-0002-1041-814X](https://orcid.org/0000-0002-1041-814X)).
 
 ## Licence
 
