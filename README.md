@@ -206,6 +206,11 @@ tests/              node:test checks: clean renders, seamless loops, repeatable 
 Pushing to `main` runs the tests and deploys the site with GitHub Actions (`.github/workflows/pages.yml`), when the
 repository's Pages source is set to "GitHub Actions".
 
+## Citation
+
+If you use Ballistic Foley Lab in research or teaching, please cite it using [CITATION.cff](CITATION.cff). Author:
+Daniel Sandner ([ORCID 0000-0002-1041-814X](https://orcid.org/0000-0002-1041-814X)). Releases are archived on Zenodo.
+
 ## Licence
 
 Apache License 2.0, see [LICENSE](LICENSE) and [NOTICE](NOTICE). © 2026 Daniel Sandner. The same licence as
